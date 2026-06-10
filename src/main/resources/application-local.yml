@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/monitoring}
+    username: ${DB_USERNAME:monitoring}
+    password: ${DB_PASSWORD:monitoring}
+
+logging:
+  level:
+    com.portfolio.devopsmonitoring: DEBUG

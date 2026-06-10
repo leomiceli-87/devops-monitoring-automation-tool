@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      minimum-idle: ${DB_POOL_MIN_IDLE:2}
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    root: INFO
+    com.portfolio.devopsmonitoring: INFO

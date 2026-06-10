@@ -1,0 +1,30 @@
+flowchart LR
+    Client["API Client / Swagger UI"]
+    Controller["REST Controllers"]
+    EndpointService["Endpoint Service"]
+    MonitoringService["Monitoring Service"]
+    HistoryService["History Service"]
+    ReportService["Report Service"]
+    Scheduler["Monitoring Scheduler"]
+    Probe["HTTP Probe Client"]
+    Notification["Notification Service"]
+    Repository["Spring Data Repositories"]
+    PostgreSQL[("PostgreSQL")]
+    Target["Monitored HTTP Endpoint"]
+    Actuator["Spring Actuator"]
+
+    Client --> Controller
+    Controller --> EndpointService
+    Controller --> MonitoringService
+    Controller --> HistoryService
+    Controller --> ReportService
+    Scheduler --> MonitoringService
+    MonitoringService --> Probe
+    Probe --> Target
+    MonitoringService --> Notification
+    EndpointService --> Repository
+    MonitoringService --> Repository
+    HistoryService --> Repository
+    ReportService --> Repository
+    Repository --> PostgreSQL
+    Actuator --> PostgreSQL

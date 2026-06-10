@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/monitoring_test}
+    username: ${DB_USERNAME:monitoring}
+    password: ${DB_PASSWORD:monitoring}
+  task:
+    scheduling:
+      enabled: false
+
+monitoring:
+  scheduler-delay-ms: 60000
